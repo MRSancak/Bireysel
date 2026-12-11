@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17251d">
+    <title>Blok Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="program.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Blok Dünyası">
+                <span class="brand-icon" aria-hidden="true">▦</span>
+                <span>BLOK<span>DÜNYASI</span></span>
+            </a>
+            <div class="top-actions">
+                <span class="save-state" id="save-state">DÜNYA HAZIR</span>
+                <button class="top-button" id="save-button" type="button">Kaydet</button>
+                <button class="top-button secondary" id="new-world" type="button">Yeni dünya</button>
+            </div>
+        </header>
+
+        <section class="layout" aria-label="Blok dünyası oyunu">
+            <div class="world-panel">
+                <div class="world-bar">
+                    <div><span class="world-dot"></span> HAYATTA KALMA <span class="bar-divider"></span> <span id="time-label">GÜNDÜZ</span></div>
+                    <div class="coordinates">X <span id="pos-x">0</span> · Z <span id="pos-z">0</span></div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="world" width="960" height="580" aria-label="İzometrik blok dünyası"></canvas>
+                    <div class="crosshair" aria-hidden="true">+</div>
+                    <div class="toast" id="toast" aria-live="polite"></div>
+                    <div class="canvas-hint">TIKLA: KIR <span>·</span> SAĞ TIK: KOY</div>
+                </div>
+                <div class="hotbar" id="hotbar" role="group" aria-label="Blok seçimi">
+                    <button class="slot selected" data-block="grass" type="button"><kbd>1</kbd><span class="block-icon grass"></span><b>Çimen</b><small id="count-grass">0</small></button>
+                    <button class="slot" data-block="dirt" type="button"><kbd>2</kbd><span class="block-icon dirt"></span><b>Toprak</b><small id="count-dirt">0</small></button>
+                    <button class="slot" data-block="stone" type="button"><kbd>3</kbd><span class="block-icon stone"></span><b>Taş</b><small id="count-stone">0</small></button>
+                    <button class="slot" data-block="log" type="button"><kbd>4</kbd><span class="block-icon log"></span><b>Kütük</b><small id="count-log">0</small></button>
+                    <button class="slot" data-block="planks" type="button"><kbd>5</kbd><span class="block-icon planks"></span><b>Tahta</b><small id="count-planks">0</small></button>
+                    <button class="slot" data-block="brick" type="button"><kbd>6</kbd><span class="block-icon brick"></span><b>Tuğla</b><small id="count-brick">0</small></button>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <section class="side-card map-card">
+                    <div class="card-title">KEŞİF HARİTASI <span>22 × 22</span></div>
+                    <canvas id="minimap" width="176" height="176" aria-label="Mini harita"></canvas>
+                    <p class="map-caption"><span class="player-dot"></span> Senin konumun</p>
+                </section>
+
+                <section class="side-card">
+                    <div class="card-title">ÜRETİM <span>CRAFT</span></div>
+                    <button class="recipe" id="craft-planks" type="button">
+                        <span class="recipe-icon planks"></span><span><b>Tahta üret</b><small>1 kütük → 4 tahta</small></span><strong>+</strong>
+                    </button>
+                    <button class="recipe" id="craft-brick" type="button">
+                        <span class="recipe-icon brick"></span><span><b>Taş tuğla üret</b><small>3 taş → 2 tuğla</small></span><strong>+</strong>
+                    </button>
+                </section>
+
+                <section class="side-card inventory-card">
+                    <div class="card-title">ÇANTA <span id="inventory-total">0 BLOK</span></div>
+                    <div class="inventory-row"><span><i class="block-icon leaves"></i> Yaprak</span><b id="count-leaves">0</b></div>
+                    <div class="inventory-row"><span><i class="block-icon iron"></i> Demir cevheri</span><b id="count-iron">0</b></div>
+                    <div class="energy"><span>ENERJİ</span><div><i id="energy-bar"></i></div></div>
+                </section>
+                <p class="controls-note"><b>W A S D</b> hareket et<br><b>1–6</b> blok seç · <b>SPACE</b> zıpla</p>
+            </aside>
+        </section>
+        <footer class="footer">Kendi dünyanı kur. <span>Bu dünya otomatik kaydedilmez; Kaydet'e bas.</span></footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a24">
+    <title>Yol Sürüşü 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="program.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Yol Sürüşü ana ekran">
+                <span class="brand-mark" aria-hidden="true">▰</span>
+                <span>YOL<span class="brand-light">SÜRÜŞÜ</span></span>
+            </a>
+            <div class="topbar-note"><span class="live-dot"></span> SERBEST SÜRÜŞ</div>
+        </header>
+
+        <section class="game-panel" aria-label="3 boyutlu araba sürüş oyunu">
+            <div class="scene-wrap">
+                <canvas id="road" width="1000" height="600" aria-label="Perspektifli yolda araba sürüş görünümü"></canvas>
+                <div class="scene-top">
+                    <div class="location-pill"><span aria-hidden="true">⌖</span> SAHİL YOLU <span class="location-divider"></span> GÜNDÜZ</div>
+                    <button id="restart" class="icon-button" type="button" aria-label="Oyunu yeniden başlat" title="Yeniden başlat">↻</button>
+                </div>
+                <div class="scene-message" id="scene-message" aria-live="polite">Vites seç, gaza bas ve yola çık</div>
+                <div class="scene-bottom">
+                    <div class="speedometer">
+                        <span class="speed-label">HIZ</span>
+                        <span class="speed-value" id="speed">0</span>
+                        <span class="speed-unit">KM/H</span>
+                    </div>
+                    <div class="drive-stats">
+                        <div><span class="stat-label">MESAFE</span><strong id="distance">0.00 <small>KM</small></strong></div>
+                        <div><span class="stat-label">DURUM</span><strong id="status">PARK</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-deck">
+                <section class="gear-section" aria-label="Vites seçimi">
+                    <div class="section-title">VİTES <span>OTOMATİK</span></div>
+                    <div class="gear-selector" role="group" aria-label="Vites seç">
+                        <button class="gear-button" type="button" data-gear="P" aria-label="Park">P</button>
+                        <button class="gear-button" type="button" data-gear="R" aria-label="Geri">R</button>
+                        <button class="gear-button" type="button" data-gear="Y" aria-label="Yavaş vites">Y</button>
+                        <button class="gear-button" type="button" data-gear="D" aria-label="İleri sürüş">D</button>
+                    </div>
+                    <p class="gear-help"><b>D</b> ileri <b>Y</b> yavaş <b>R</b> geri <b>P</b> park</p>
+                </section>
+
+                <section class="steer-section" aria-label="Direksiyon kontrolleri">
+                    <div class="section-title">DİREKSİYON <span>← → / A D</span></div>
+                    <div class="steer-controls">
+                        <button class="control-button steer-button" type="button" data-control="left" aria-label="Sola dön">←</button>
+                        <span class="steer-wheel" aria-hidden="true">✣</span>
+                        <button class="control-button steer-button" type="button" data-control="right" aria-label="Sağa dön">→</button>
+                    </div>
+                </section>
+
+                <section class="pedal-section" aria-label="Gaz ve fren">
+                    <div class="section-title">PEDALLAR <span>↑ GAZ · ↓ FREN</span></div>
+                    <div class="pedals">
+                        <button class="control-button brake-button" type="button" data-control="brake">FREN</button>
+                        <button class="control-button gas-button" type="button" data-control="gas">GAZ <span>▲</span></button>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <footer class="helpbar">
+            <span><kbd>W</kbd> <kbd>↑</kbd> gaz</span>
+            <span><kbd>S</kbd> <kbd>↓</kbd> fren</span>
+            <span><kbd>A</kbd> <kbd>←</kbd> <kbd>D</kbd> <kbd>→</kbd> direksiyon</span>
+            <span><kbd>1</kbd> P <kbd>2</kbd> R <kbd>3</kbd> Y <kbd>4</kbd> D vites</span>
+        </footer>
+    </main>
+</body>
+</html>

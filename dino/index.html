@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f4f6ed">
+	<title>Minik Dino | Sonsuz Koşu</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="game-shell">
+		<header class="topbar">
+			<a class="brand" href="#" aria-label="Minik Dino ana sayfa">
+				<span class="brand-mark" aria-hidden="true">D</span>
+				<span>minik<span class="brand-light">dino</span></span>
+			</a>
+			<span class="offline-tag"><span></span> ÇEVRİMDIŞI OYNANIR</span>
+		</header>
+
+		<section class="game-heading" aria-label="Oyun bilgileri">
+			<div>
+				<p class="eyebrow">SONSUZ KOŞU • 01</p>
+				<h1>Hazır mısın?</h1>
+				<p class="subheading">Zıpla, engelleri aş, kendi rekorunu kır.</p>
+			</div>
+			<div class="scoreboard" aria-live="polite">
+				<div class="score-item"><span>SKOR</span><strong id="score">00000</strong></div>
+				<div class="score-divider"></div>
+				<div class="score-item best-score"><span>REKOR <span class="record-star">✦</span></span><strong id="best">00000</strong></div>
+			</div>
+		</section>
+
+		<section class="play-area" aria-label="Dinozor oyunu">
+			<canvas id="game" width="960" height="340" aria-label="Engellerin üzerinden atlayarak dinozoru ilerlet"></canvas>
+			<div class="game-overlay" id="overlay">
+				<div class="overlay-content">
+					<span class="overlay-kicker" id="overlay-kicker">KOŞUYA HAZIR</span>
+					<h2 id="overlay-title">Başlayalım mı?</h2>
+					<p id="overlay-copy">İlk zıplama için boşluk tuşuna bas.</p>
+					<button class="start-button" id="start-button" type="button"><span aria-hidden="true">▶</span> Oyuna başla</button>
+				</div>
+			</div>
+			<div class="pause-indicator" id="pause-indicator" hidden>Duraklatıldı <span>P ile devam et</span></div>
+			<div class="canvas-hint" aria-hidden="true">SPACE / ↑ <span>ZIPLA</span></div>
+		</section>
+
+		<footer class="game-footer">
+			<div class="controls" aria-label="Kontroller">
+				<span class="control"><kbd>SPACE</kbd><span>zıpla</span></span>
+				<span class="control"><kbd>↓</kbd><span>eğil</span></span>
+				<span class="control"><kbd>P</kbd><span>duraklat</span></span>
+			</div>
+			<p class="footer-note">Rekorun bu cihazda saklanır <span aria-hidden="true">·</span> İyi koşular!</p>
+		</footer>
+	</main>
+	<script src="program.js"></script>
+</body>
+</html>

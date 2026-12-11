@@ -1,0 +1,587 @@
+:root {
+    color-scheme: dark;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    background: #10171f;
+    color: #eef4f7;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 22px;
+    background:
+        radial-gradient(ellipse at 50% -25%, rgba(52, 94, 112, 0.3), transparent 58%),
+        #10171f;
+}
+
+button {
+    color: inherit;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    margin-bottom: 14px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f3f7f8;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 9px;
+    background: #b7ee58;
+    color: #152020;
+    font-size: 17px;
+    letter-spacing: 0;
+    transform: skew(-8deg);
+}
+
+.brand-light {
+    color: #90a0aa;
+    font-weight: 500;
+}
+
+.topbar-note,
+.location-pill,
+.section-title,
+.stat-label,
+.speed-label,
+.speed-unit,
+.gear-help,
+.helpbar {
+    font-family: "DM Mono", Consolas, monospace;
+    letter-spacing: 0.08em;
+}
+
+.topbar-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8e9ba5;
+    font-size: 10px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b7ee58;
+    box-shadow: 0 0 12px rgba(183, 238, 88, 0.65);
+}
+
+.game-panel {
+    overflow: hidden;
+    border: 1px solid #2b3843;
+    border-radius: 16px;
+    background: #1a242e;
+    box-shadow: 0 26px 75px rgba(0, 0, 0, 0.32);
+}
+
+.scene-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #bfe2e7;
+}
+
+#road {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+}
+
+.scene-top {
+    position: absolute;
+    top: 17px;
+    right: 18px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.location-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 8px;
+    background: rgba(18, 30, 38, 0.24);
+    color: white;
+    font-size: 9px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(7px);
+}
+
+.location-pill > span:first-child {
+    font-size: 14px;
+}
+
+.location-divider {
+    width: 1px;
+    height: 13px;
+    margin: 0 3px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.icon-button {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 9px;
+    background: rgba(18, 30, 38, 0.25);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    pointer-events: auto;
+    backdrop-filter: blur(7px);
+    transition: background 140ms ease, transform 140ms ease;
+}
+
+.icon-button:hover {
+    background: rgba(18, 30, 38, 0.55);
+}
+
+.icon-button:active {
+    transform: rotate(-35deg);
+}
+
+.scene-message {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    max-width: calc(100% - 32px);
+    padding: 11px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 8px;
+    background: rgba(17, 26, 34, 0.48);
+    color: white;
+    font-size: clamp(11px, 1.5vw, 14px);
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    transform: translate(-50%, -50%);
+    transition: opacity 180ms ease;
+    backdrop-filter: blur(5px);
+    pointer-events: none;
+}
+
+.scene-message.is-hidden {
+    opacity: 0;
+}
+
+.scene-bottom {
+    position: absolute;
+    right: 20px;
+    bottom: 17px;
+    left: 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.speedometer,
+.drive-stats {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 9px;
+    background: rgba(17, 26, 34, 0.48);
+    color: white;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(7px);
+}
+
+.speed-label,
+.speed-unit,
+.stat-label {
+    color: #c4d2d7;
+    font-size: 8px;
+}
+
+.speed-value {
+    min-width: 48px;
+    font-family: "DM Mono", Consolas, monospace;
+    font-size: 28px;
+    line-height: 1;
+    text-align: right;
+}
+
+.drive-stats {
+    align-items: center;
+    gap: 18px;
+}
+
+.drive-stats > div {
+    display: grid;
+    gap: 4px;
+}
+
+.drive-stats strong {
+    font-family: "DM Mono", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.drive-stats small {
+    color: #c4d2d7;
+    font-size: 8px;
+}
+
+.control-deck {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 24px;
+    padding: 19px 24px 17px;
+}
+
+.control-deck > section + section {
+    padding-left: 24px;
+    border-left: 1px solid #2c3944;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #d7e0e4;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.section-title span {
+    color: #74838e;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.gear-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+.gear-button {
+    min-height: 40px;
+    border: 1px solid #35434e;
+    border-radius: 7px;
+    background: #202c36;
+    color: #a7b3bb;
+    font-family: "DM Mono", Consolas, monospace;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 140ms ease;
+}
+
+.gear-button:hover {
+    border-color: #83929c;
+    color: white;
+}
+
+.gear-button.is-active {
+    border-color: #b7ee58;
+    background: rgba(183, 238, 88, 0.12);
+    color: #c8fa79;
+    box-shadow: inset 0 0 0 1px rgba(183, 238, 88, 0.12);
+}
+
+.gear-help {
+    margin: 9px 0 0;
+    color: #74838e;
+    font-size: 8px;
+    letter-spacing: 0.02em;
+    word-spacing: 3px;
+}
+
+.gear-help b {
+    color: #b7c3ca;
+    font-weight: 500;
+}
+
+.steer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+}
+
+.control-button {
+    border: 1px solid #3b4a55;
+    background: linear-gradient(180deg, #293640, #202a33);
+    color: #e7eef1;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    transition: border-color 120ms ease, background 120ms ease, transform 100ms ease;
+}
+
+.control-button:hover {
+    border-color: #91a1ab;
+}
+
+.control-button:active,
+.control-button.is-pressed {
+    transform: translateY(2px);
+    background: #354550;
+}
+
+.steer-button {
+    width: 46px;
+    height: 42px;
+    border-radius: 9px;
+    font-size: 22px;
+}
+
+.steer-wheel {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 2px solid #71818b;
+    border-radius: 50%;
+    color: #9cabb4;
+    font-size: 20px;
+}
+
+.pedals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.pedals .control-button {
+    height: 42px;
+    border-radius: 8px;
+    font-family: "DM Mono", Consolas, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.brake-button {
+    color: #ff9a8f;
+}
+
+.gas-button {
+    border-color: #68922f;
+    background: linear-gradient(180deg, #4a692c, #344a25);
+    color: #dcffab;
+}
+
+.gas-button:hover {
+    border-color: #b7ee58;
+}
+
+.gas-button span {
+    margin-left: 3px;
+    font-size: 8px;
+}
+
+.helpbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    padding: 14px 8px;
+    color: #85939d;
+    font-size: 9px;
+    letter-spacing: 0.02em;
+}
+
+kbd {
+    display: inline-block;
+    min-width: 19px;
+    margin: 0 1px;
+    padding: 3px 4px;
+    border: 1px solid #34414b;
+    border-radius: 4px;
+    background: #1a242d;
+    color: #d0dade;
+    font: inherit;
+    text-align: center;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #b7ee58;
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 14px;
+    }
+
+    .control-deck {
+        grid-template-columns: 1fr 1fr;
+        gap: 17px 18px;
+        padding: 17px;
+    }
+
+    .control-deck > section + section {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .steer-section {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding-top: 15px;
+        border-top: 1px solid #2c3944;
+    }
+
+    .steer-controls {
+        gap: 20px;
+    }
+
+    .steer-button {
+        width: min(100px, 28vw);
+        height: 48px;
+    }
+
+    .scene-top {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+
+    .scene-bottom {
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+    }
+
+    .speedometer,
+    .drive-stats {
+        gap: 6px;
+        padding: 7px 9px;
+    }
+
+    .speed-value {
+        min-width: 34px;
+        font-size: 20px;
+    }
+
+    .drive-stats {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 10px;
+    }
+
+    .brand {
+        font-size: 12px;
+    }
+
+    .topbar-note {
+        font-size: 8px;
+    }
+
+    .location-pill {
+        gap: 5px;
+        padding: 7px 8px;
+        font-size: 7px;
+    }
+
+    .icon-button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .scene-bottom {
+        bottom: 7px;
+    }
+
+    .speedometer {
+        gap: 4px;
+        padding: 6px;
+    }
+
+    .speed-value {
+        min-width: 27px;
+        font-size: 17px;
+    }
+
+    .speed-label,
+    .speed-unit,
+    .stat-label {
+        font-size: 6px;
+    }
+
+    .drive-stats {
+        gap: 7px;
+        padding: 6px;
+    }
+
+    .drive-stats strong {
+        font-size: 9px;
+    }
+
+    .control-deck {
+        gap: 14px 12px;
+        padding: 14px 11px;
+    }
+
+    .section-title {
+        font-size: 8px;
+    }
+
+    .section-title span {
+        font-size: 7px;
+    }
+
+    .helpbar {
+        gap: 8px 12px;
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
