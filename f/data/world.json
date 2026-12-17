@@ -1,0 +1,66 @@
+{
+  "title": "Anadolu Futbol Dünyası",
+  "starting_season": 2026,
+  "leagues": [
+    {"id":"ulusal_lig","name":"Ulusal Lig","tier":1,"clubs":[
+      {"id":"bosphorus","name":"Boğaziçi SK","city":"İstanbul","strength":76,"budget":18000000},
+      {"id":"ankara_yildiz","name":"Ankara Yıldızları","city":"Ankara","strength":73,"budget":14000000},
+      {"id":"izmir_deniz","name":"İzmir Denizgücü","city":"İzmir","strength":71,"budget":12000000},
+      {"id":"bursa_yesil","name":"Bursa Yeşilordu","city":"Bursa","strength":69,"budget":9500000},
+      {"id":"adana_yurek","name":"Adana Yürek","city":"Adana","strength":68,"budget":9000000},
+      {"id":"trabzon_dalga","name":"Trabzon Dalgaspor","city":"Trabzon","strength":67,"budget":8500000},
+      {"id":"eskisehir","name":"Eskişehir Ateşi","city":"Eskişehir","strength":65,"budget":7000000},
+      {"id":"antalya_gunes","name":"Antalya Güneş","city":"Antalya","strength":64,"budget":6800000}
+    ]},
+    {"id":"ulusal_2","name":"Ulusal Lig 2","tier":2,"clubs":[
+      {"id":"samsun_liman","name":"Samsun Liman FK","city":"Samsun","strength":63,"budget":5500000},
+      {"id":"konya_ova","name":"Konya Ovaspor","city":"Konya","strength":62,"budget":5200000},
+      {"id":"kayseri_erciyes","name":"Kayseri Erciyes","city":"Kayseri","strength":61,"budget":5000000},
+      {"id":"mersin_akdeniz","name":"Mersin Akdeniz","city":"Mersin","strength":60,"budget":4700000},
+      {"id":"sakarya_irmak","name":"Sakarya Irmak","city":"Sakarya","strength":59,"budget":4500000},
+      {"id":"gaziantep_sehir","name":"Gaziantep Şehir","city":"Gaziantep","strength":58,"budget":4300000},
+      {"id":"ordu_kuzey","name":"Ordu Kuzey","city":"Ordu","strength":57,"budget":4000000},
+      {"id":"bolu_dag","name":"Bolu Dağspor","city":"Bolu","strength":56,"budget":3800000}
+    ]},
+    {"id":"ulusal_3","name":"Ulusal Lig 3","tier":3,"clubs":[
+      {"id":"edirne_serhat","name":"Edirne Serhat","city":"Edirne","strength":55,"budget":3100000},
+      {"id":"tekirdag","name":"Tekirdağ Yelken","city":"Tekirdağ","strength":54,"budget":2900000},
+      {"id":"afyon_kale","name":"Afyon Kalespor","city":"Afyonkarahisar","strength":53,"budget":2700000},
+      {"id":"corum","name":"Çorum Hitit","city":"Çorum","strength":52,"budget":2500000},
+      {"id":"malatya_kayisi","name":"Malatya Kayısıspor","city":"Malatya","strength":51,"budget":2400000},
+      {"id":"rize_yayla","name":"Rize Yaylaspor","city":"Rize","strength":50,"budget":2200000},
+      {"id":"manisa_bag","name":"Manisa Bağspor","city":"Manisa","strength":49,"budget":2100000},
+      {"id":"sivas_yigit","name":"Sivas Yiğidolar","city":"Sivas","strength":48,"budget":2000000}
+    ]},
+    {"id":"ulusal_4","name":"Ulusal Lig 4","tier":4,"clubs":[
+      {"id":"kirklareli","name":"Kırklareli Trakya","city":"Kırklareli","strength":47,"budget":1700000},
+      {"id":"karaman","name":"Karaman Kalesi","city":"Karaman","strength":46,"budget":1600000},
+      {"id":"duzce","name":"Düzce Orman","city":"Düzce","strength":45,"budget":1500000},
+      {"id":"amasya","name":"Amasya Şehzadeler","city":"Amasya","strength":44,"budget":1400000},
+      {"id":"tunceli","name":"Tunceli Munzur","city":"Tunceli","strength":43,"budget":1300000},
+      {"id":"kirsehir","name":"Kırşehir Bozkır","city":"Kırşehir","strength":42,"budget":1200000},
+      {"id":"sinop","name":"Sinop Fener","city":"Sinop","strength":41,"budget":1100000},
+      {"id":"igdir","name":"Iğdır Aras","city":"Iğdır","strength":40,"budget":1000000}
+    ]},
+    {"id":"bolgesel_1","name":"Bölgesel Lig 1","tier":5,"clubs":[
+      {"id":"ayvalik","name":"Ayvalık Körfez","city":"Balıkesir","strength":39,"budget":800000},
+      {"id":"kastamonu","name":"Kastamonu Çınar","city":"Kastamonu","strength":38,"budget":760000},
+      {"id":"nigde","name":"Niğde Dağları","city":"Niğde","strength":37,"budget":720000},
+      {"id":"bilecik","name":"Bilecik Söğüt","city":"Bilecik","strength":36,"budget":680000},
+      {"id":"artvin","name":"Artvin Yeşil","city":"Artvin","strength":35,"budget":640000},
+      {"id":"kilis","name":"Kilis Ova","city":"Kilis","strength":34,"budget":600000},
+      {"id":"bayburt","name":"Bayburt Kop","city":"Bayburt","strength":33,"budget":560000},
+      {"id":"ardahan","name":"Ardahan Kura","city":"Ardahan","strength":32,"budget":520000}
+    ]},
+    {"id":"bolgesel_2","name":"Bölgesel Lig 2","tier":6,"clubs":[
+      {"id":"gokceada","name":"Gökçeada Rüzgâr","city":"Çanakkale","strength":31,"budget":450000},
+      {"id":"sirnak","name":"Şırnak Cudi","city":"Şırnak","strength":30,"budget":430000},
+      {"id":"hakkari","name":"Hakkâri Zap","city":"Hakkâri","strength":29,"budget":410000},
+      {"id":"mus","name":"Muş Ovası","city":"Muş","strength":28,"budget":390000},
+      {"id":"bingol","name":"Bingöl Dağkent","city":"Bingöl","strength":27,"budget":370000},
+      {"id":"gumul","name":"Gümüşhane Gümüş","city":"Gümüşhane","strength":26,"budget":350000},
+      {"id":"tunceli_genc","name":"Genç Munzur","city":"Tunceli","strength":25,"budget":330000},
+      {"id":"posof","name":"Posof Yayla","city":"Ardahan","strength":24,"budget":310000}
+    ]}
+  ]
+}

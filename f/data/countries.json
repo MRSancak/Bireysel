@@ -1,0 +1,16 @@
+{
+  "countries": [
+    {"id":"england","name":"İngiltere","coefficient":82.0,"strength":76,"budget":18000000,"uses_existing_leagues":false,"clubs":["London Crown","Manchester North","Liverpool Harbour","Birmingham Forge","Leeds United","Newcastle Tide","Bristol Rovers","Brighton Coast"]},
+    {"id":"spain","name":"İspanya","coefficient":78.0,"strength":74,"budget":17000000,"uses_existing_leagues":false,"clubs":["Madrid Real","Barcelona Blau","Sevilla Sol","Valencia Orange","Bilbao Athletic","Vigo Celta","Malaga Costa","Zaragoza Ebro"]},
+    {"id":"germany","name":"Almanya","coefficient":76.0,"strength":73,"budget":16500000,"uses_existing_leagues":false,"clubs":["Berlin Adler","Munich Stern","Dortmund Schwarz","Hamburg Hafen","Leipzig Rot","Frankfurt Adler","Koln Dom","Stuttgart Motor"]},
+    {"id":"italy","name":"İtalya","coefficient":74.0,"strength":72,"budget":16000000,"uses_existing_leagues":false,"clubs":["Roma Lupi","Milano Rosso","Torino Granata","Napoli Vesuvio","Firenze Viola","Genova Blu","Bologna Torre","Palermo Aquile"]},
+    {"id":"france","name":"Fransa","coefficient":68.0,"strength":69,"budget":14500000,"uses_existing_leagues":false,"clubs":["Paris Etoile","Lyon Lumiere","Marseille Bleu","Lille Rouge","Monaco Prince","Bordeaux Gironde","Nice Riviera","Nantes Loire"]},
+    {"id":"portugal","name":"Portekiz","coefficient":62.0,"strength":66,"budget":12500000,"uses_existing_leagues":false,"clubs":["Lisboa Sporting","Porto Azul","Braga Minho","Coimbra Academica","Faro Algarve","Madeira Mar","Aveiro Canal","Guimaraes Vitoria"]},
+    {"id":"netherlands","name":"Hollanda","coefficient":59.0,"strength":64,"budget":11500000,"uses_existing_leagues":false,"clubs":["Amsterdam Ajax","Rotterdam Maas","Eindhoven Licht","Utrecht Dom","Groningen Noord","Twente Enschede","Haarlem Bloem","Arnhem Rijn"]},
+    {"id":"turkiye","name":"Türkiye","coefficient":55.0,"strength":64,"budget":10000000,"uses_existing_leagues":true},
+    {"id":"belgium","name":"Belçika","coefficient":48.0,"strength":61,"budget":8500000,"uses_existing_leagues":false,"clubs":["Brussels Union","Brugge Blauw","Antwerp Haven","Gent Leeuw","Liege Wallon","Genk Mijn","Leuven Stella","Mechelen Klok"]},
+    {"id":"scotland","name":"İskoçya","coefficient":44.0,"strength":59,"budget":7500000,"uses_existing_leagues":false,"clubs":["Glasgow Celtic","Edinburgh Castle","Aberdeen Granite","Dundee Shore","Inverness Highland","Perth Thistle","Falkirk Forge","Stirling Brave"]},
+    {"id":"austria","name":"Avusturya","coefficient":40.0,"strength":57,"budget":6800000,"uses_existing_leagues":false,"clubs":["Vienna Rapid","Salzburg Red","Graz Sturm","Linz Steel","Innsbruck Alpine","Klagenfurt Lake","Bregenz Bodensee","Wiener Neustadt"]},
+    {"id":"switzerland","name":"İsviçre","coefficient":37.0,"strength":55,"budget":6200000,"uses_existing_leagues":false,"clubs":["Zurich Lions","Basel Rhine","Bern Young","Lausanne Lac","Lugano Nero","Lucerne Blue","Sion Valais","St Gallen Green"]}
+  ]
+}
