@@ -10,7 +10,70 @@ SAVE_FILE = ROOT / "career_save.json"
 POSITIONS = ["KL", "KL", "STP", "STP", "STP", "STP", "SLB", "SĞB", "DOS", "OS", "OS", "OOS", "KY", "KY", "SNT", "SNT", "SF", "SF"]
 FIRST_NAMES = ["Arda", "Mert", "Deniz", "Efe", "Kerem", "Emir", "Can", "Bora", "Yiğit", "Ali", "Umut", "Baran", "Kaan", "Eren", "Ozan", "Atlas", "Cem", "Doruk", "Tuna", "Batuhan"]
 LAST_NAMES = ["Yılmaz", "Demir", "Kaya", "Şahin", "Çelik", "Aydın", "Öztürk", "Arslan", "Doğan", "Kurt", "Koç", "Polat", "Güneş", "Aksoy", "Yalçın", "Taş", "Erdoğan", "Keskin", "Avcı", "Bulut"]
-TRAINING_AREAS = {"1": "Teknik", "2": "Fizik", "3": "Taktik"}
+TRAINING_AREAS = {
+    "1": ("Teknik", ("passing", "dribbling")),
+    "2": ("Fizik", ("pace", "stamina", "physical")),
+    "3": ("Şut", ("shooting",)),
+    "4": ("Defans", ("defending", "physical")),
+    "5": ("Taktik", ("passing", "defending", "stamina")),
+}
+FORMATIONS = {
+    "1": ("4-4-2", (1, 4, 4, 2), ["KL", "SĞB", "SLB", "STP", "STP", "DOS", "OS", "OS", "KY", "SNT", "SF"]),
+    "2": ("4-3-3", (1, 4, 3, 3), ["KL", "SĞB", "SLB", "STP", "STP", "DOS", "OS", "OOS", "KY", "SNT", "KY"]),
+    "3": ("4-2-3-1", (1, 4, 5, 1), ["KL", "SĞB", "SLB", "STP", "STP", "DOS", "DOS", "KY", "OOS", "KY", "SNT"]),
+    "4": ("3-5-2", (1, 3, 5, 2), ["KL", "STP", "STP", "STP", "SĞB", "SLB", "DOS", "OS", "OOS", "SNT", "SF"]),
+    "5": ("3-4-3", (1, 3, 4, 3), ["KL", "SĞB", "STP", "STP", "STP", "SLB", "DOS", "OS", "KY", "SNT", "KY"]),
+    "6": ("4-1-4-1", (1, 4, 5, 1), ["KL", "SĞB", "SLB", "STP", "STP", "DOS", "KY", "OS", "OOS", "KY", "SNT"]),
+    "7": ("4-5-1", (1, 4, 5, 1), ["KL", "SĞB", "SLB", "STP", "STP", "KY", "DOS", "OS", "OOS", "KY", "SNT"]),
+    "8": ("4-3-2-1", (1, 4, 5, 1), ["KL", "SĞB", "SLB", "STP", "STP", "DOS", "OS", "OS", "OOS", "OOS", "SNT"]),
+    "9": ("4-2-2-2", (1, 4, 4, 2), ["KL", "SĞB", "SLB", "STP", "STP", "DOS", "DOS", "OOS", "OOS", "SNT", "SF"]),
+    "10": ("4-1-2-1-2", (1, 4, 4, 2), ["KL", "SĞB", "SLB", "STP", "STP", "DOS", "OS", "OS", "OOS", "SNT", "SF"]),
+    "11": ("5-3-2", (1, 5, 3, 2), ["KL", "SĞB", "STP", "STP", "STP", "SLB", "DOS", "OS", "OOS", "SNT", "SF"]),
+    "12": ("5-4-1", (1, 5, 4, 1), ["KL", "SĞB", "STP", "STP", "STP", "SLB", "KY", "DOS", "OS", "OOS", "SNT"]),
+    "13": ("3-4-2-1", (1, 3, 6, 1), ["KL", "STP", "STP", "STP", "SĞB", "SLB", "DOS", "OS", "OOS", "OOS", "SNT"]),
+}
+MENTALITIES = {"1": ("Temkinli", 0.97), "2": ("Dengeli", 1.0), "3": ("Hücum", 1.025)}
+PRESSING = {"1": ("Düşük", 0.985), "2": ("Normal", 1.0), "3": ("Yüksek", 1.02)}
+TEMPOS = {"1": ("Yavaş", 0.99), "2": ("Normal", 1.0), "3": ("Hızlı", 1.015)}
+PASSING_STYLES = {"1": ("Kısa pas", 0.995), "2": ("Dengeli", 1.0), "3": ("Direkt", 1.005)}
+WIDTHS = {"1": ("Dar", 0.995), "2": ("Dengeli", 1.0), "3": ("Geniş", 1.005)}
+DEFENSIVE_LINES = {"1": ("Derin", 0.995), "2": ("Normal", 1.0), "3": ("Önde", 1.005)}
+MARKING = {"1": ("Alan", 1.0), "2": ("Adam", 1.005)}
+TRANSITIONS = {"1": ("Topa sahip ol", 0.995), "2": ("Dengeli", 1.0), "3": ("Kontra", 1.005)}
+POSITION_LABELS = {
+    "KL": "Kaleci", "SĞB": "Sağ bek", "SLB": "Sol bek", "STP": "Stoper",
+    "DOS": "Ön libero", "OS": "Merkez orta", "OOS": "10 numara",
+    "KY": "Kanat", "SNT": "Santrafor", "SF": "Forvet",
+}
+POSITION_ORDER = ["KL", "SĞB", "SLB", "STP", "DOS", "OS", "OOS", "KY", "SNT", "SF"]
+PLAYER_ATTRIBUTES = {
+    "shooting": "Şut", "pace": "Hız", "stamina": "Dayanıklılık",
+    "passing": "Pas", "dribbling": "Dribling", "physical": "Fizik", "defending": "Defans",
+}
+ATTRIBUTE_BONUSES = {
+    "KL": {"defending": 14, "physical": 5, "passing": 1, "stamina": 1, "shooting": -18, "pace": -8, "dribbling": -12},
+    "STP": {"defending": 12, "physical": 8, "stamina": 4, "pace": -1, "shooting": -7, "dribbling": -3},
+    "SĞB": {"defending": 5, "pace": 7, "stamina": 7, "passing": 3, "dribbling": 3, "physical": 2},
+    "SLB": {"defending": 5, "pace": 7, "stamina": 7, "passing": 3, "dribbling": 3, "physical": 2},
+    "DOS": {"defending": 8, "passing": 5, "physical": 3, "stamina": 3},
+    "OS": {"passing": 7, "dribbling": 4, "stamina": 4, "defending": 1},
+    "OOS": {"shooting": 4, "passing": 7, "dribbling": 8, "pace": 2, "defending": -3},
+    "KY": {"pace": 10, "dribbling": 9, "shooting": 3, "passing": 2, "defending": -7},
+    "SNT": {"shooting": 13, "physical": 5, "pace": 2, "defending": -8},
+    "SF": {"shooting": 8, "physical": 7, "stamina": 2, "defending": -5},
+}
+ATTRIBUTE_WEIGHTS = {
+    "KL": {"shooting": 0.04, "pace": 0.06, "stamina": 0.1, "passing": 0.13, "dribbling": 0.04, "physical": 0.17, "defending": 0.46},
+    "DEF": {"shooting": 0.05, "pace": 0.12, "stamina": 0.14, "passing": 0.1, "dribbling": 0.06, "physical": 0.2, "defending": 0.33},
+    "MID": {"shooting": 0.12, "pace": 0.1, "stamina": 0.15, "passing": 0.2, "dribbling": 0.16, "physical": 0.1, "defending": 0.17},
+    "ATT": {"shooting": 0.25, "pace": 0.17, "stamina": 0.1, "passing": 0.1, "dribbling": 0.17, "physical": 0.15, "defending": 0.06},
+}
+FACILITIES = {
+    "1": ("Antrenman merkezi", "training", 350000),
+    "2": ("Altyapı akademisi", "academy", 300000),
+    "3": ("Sağlık ekibi", "medical", 280000),
+    "4": ("Scouting ağı", "scouting", 250000),
+}
 
 
 def load_world():
@@ -58,6 +121,10 @@ def new_player(position, club_strength, youth=False):
     age = random.randint(16, 19) if youth else random.randint(18, 34)
     rating = max(15, min(85, int(random.gauss(club_strength, 7 if not youth else 8))))
     potential = min(90, max(rating, rating + random.randint(0, 7 if not youth else 22)))
+    attributes = {
+        attribute: max(10, min(95, int(random.gauss(rating + ATTRIBUTE_BONUSES.get(position, {}).get(attribute, 0), 8))))
+        for attribute in PLAYER_ATTRIBUTES
+    }
     return {
         "id": f"p{random.randrange(10**9):09d}",
         "name": f"{random.choice(FIRST_NAMES)} {random.choice(LAST_NAMES)}",
@@ -69,8 +136,18 @@ def new_player(position, club_strength, youth=False):
         "morale": random.randint(58, 88),
         "value": rating * rating * 850,
         "wage": rating * 170,
+        "contract_years": random.randint(1, 4),
         "goals": 0,
         "assists": 0,
+        "injury_weeks": 0,
+        "attributes": attributes,
+        "appearances": 0,
+        "clean_sheets": 0,
+        "yellow_cards": 0,
+        "red_cards": 0,
+        "season_yellows": 0,
+        "suspension_weeks": 0,
+        "player_of_match": 0,
     }
 
 
@@ -101,6 +178,13 @@ def create_career(world, club_id):
             club = dict(source)
             club["league_id"] = league["id"]
             club["squad"] = [new_player(position, club["strength"]) for position in POSITIONS]
+            club["stadium_capacity"] = max(4500, int(club["strength"] * 520 + 10000))
+            club["ticket_price"] = max(100, int(club["strength"] * 4))
+            club["weekly_sponsorship"] = max(12000, club["strength"] ** 2 * 20)
+            club["facilities"] = {"training": 1, "academy": 1, "medical": 1, "scouting": 1}
+            club["board_confidence"] = 65
+            club["season_revenue"] = 0
+            club["season_wages"] = 0
             clubs[club["id"]] = club
     tables = {league["id"]: blank_table([club["id"] for club in league["clubs"]]) for league in world["leagues"]}
     schedules = {league["id"]: make_schedule([club["id"] for club in league["clubs"]]) for league in world["leagues"]}
@@ -346,24 +430,338 @@ def show_champions_league(world, state):
 
 def show_squad(state):
     club = user_club(state)
+    ensure_management_data(club)
     print(f"\n{club['name']} kadrosu | Bütçe: {club['budget']:,} TL")
-    print(" No  Poz  Oyuncu                         Yaş  GEN  POT  FIT  MOR  G  A       Değer")
-    players = sorted(club["squad"], key=lambda item: (-item["rating"], item["position"]))
+    print(f"Taktik: {club['formation']} | {club['mentality']} | {club['pressing']} pres | {club['tempo']} tempo")
+    starters = set(club["lineup"])
+    print(" No XI ROL Pozisyon    Oyuncu                    Yaş GEN POT FIT MOR SAK CEZA KART ŞUT HIZ DAY PAS DRI FİZ DEF MAÇ  G  A Değer")
+    players = sorted(club["squad"], key=lambda item: squad_sort_key(club, item))
     for index, player in enumerate(players, 1):
-        print(f" {index:>2}  {player['position']:<3}  {player['name']:<28.28} {player['age']:>3} {player['rating']:>4} {player['potential']:>4} {player['fitness']:>4} {player['morale']:>4} {player['goals']:>2} {player['assists']:>2} {player['value']:>11,}")
+        flag = "XI" if player["id"] in starters else "--"
+        injury = f"{player.get('injury_weeks', 0)}h" if player.get("injury_weeks", 0) else "-"
+        suspension = f"{player.get('suspension_weeks', 0)}h" if player.get("suspension_weeks", 0) else "-"
+        cards = f"{player['yellow_cards']}s/{player['red_cards']}k"
+        assignments = {"captain": "K", "penalty": "P", "free_kick": "S", "corner": "D"}
+        role_mark = "/".join(mark for key, mark in assignments.items() if club["team_roles"].get(key) == player["id"]) or "-"
+        position = POSITION_LABELS.get(player["position"], player["position"])
+        attributes = player["attributes"]
+        print(f"{index:>3} {flag:<2} {role_mark:<5} {position:<11.11} {player['name']:<24.24} {player['age']:>3} {player['rating']:>3} {player['potential']:>3} {player['fitness']:>3} {player['morale']:>3} {injury:>3} {suspension:>4} {cards:>5} {attributes['shooting']:>3} {attributes['pace']:>3} {attributes['stamina']:>3} {attributes['passing']:>3} {attributes['dribbling']:>3} {attributes['physical']:>3} {attributes['defending']:>3} {player['appearances']:>4} {player['goals']:>2} {player['assists']:>2} {player['value']:>9,}")
+
+
+def show_player_profile(player):
+    attributes = ensure_player_attributes(player)
+    position = POSITION_LABELS.get(player["position"], player["position"])
+    availability = f"Sakat: {player['injury_weeks']} hafta" if player["injury_weeks"] else f"Cezalı: {player['suspension_weeks']} hafta" if player["suspension_weeks"] else "Oynayabilir"
+    print(f"\n{player['name']} | {position} | Yaş {player['age']} | GEN {player['rating']} | POT {player['potential']}")
+    print(f"Şut {attributes['shooting']} | Hız {attributes['pace']} | Dayanıklılık {attributes['stamina']} | Pas {attributes['passing']} | Dribling {attributes['dribbling']} | Fizik {attributes['physical']} | Defans {attributes['defending']}")
+    print(f"Kondisyon {player['fitness']} | Moral {player['morale']} | {availability}")
+    print(f"Maç {player['appearances']} | Gol {player['goals']} | Asist {player['assists']} | Clean sheet {player['clean_sheets']} | Maçın oyuncusu {player['player_of_match']}")
+    print(f"Sarı kart {player['yellow_cards']} | Kırmızı kart {player['red_cards']} | Değer {player['value']:,} TL | Maaş {player['wage']:,} TL/hafta")
+    print(f"Sözleşme: {player['contract_years']} sezon")
+
+
+def formation_details(club):
+    return next((details for details in FORMATIONS.values() if details[0] == club.get("formation")), FORMATIONS["1"])
+
+
+def squad_sort_key(club, player):
+    position_order = formation_details(club)[2]
+    try:
+        slot = position_order.index(player["position"])
+    except ValueError:
+        slot = len(position_order) + POSITION_ORDER.index(player["position"]) if player["position"] in POSITION_ORDER else len(position_order) + len(POSITION_ORDER)
+    starter_rank = 0 if player["id"] in club.get("lineup", []) else 1
+    return starter_rank, slot, -player["rating"], player["name"]
+
+
+def attribute_group(position):
+    if position == "KL":
+        return "KL"
+    if position in ("STP", "SLB", "SĞB"):
+        return "DEF"
+    if position in ("DOS", "OS", "OOS"):
+        return "MID"
+    return "ATT"
+
+
+def ensure_player_attributes(player):
+    attributes = player.setdefault("attributes", {})
+    position = player.get("position", "OS")
+    rating = player.get("rating", 50)
+    for attribute in PLAYER_ATTRIBUTES:
+        baseline = rating + ATTRIBUTE_BONUSES.get(position, {}).get(attribute, 0)
+        attributes.setdefault(attribute, max(10, min(95, int(random.gauss(baseline, 8)))))
+    player.setdefault("appearances", 0)
+    player.setdefault("clean_sheets", 0)
+    player.setdefault("yellow_cards", 0)
+    player.setdefault("red_cards", 0)
+    player.setdefault("season_yellows", 0)
+    player.setdefault("suspension_weeks", 0)
+    player.setdefault("player_of_match", 0)
+    player.setdefault("contract_years", 1)
+    return attributes
+
+
+def calculate_player_rating(player):
+    attributes = ensure_player_attributes(player)
+    weights = ATTRIBUTE_WEIGHTS[attribute_group(player.get("position", "OS"))]
+    return round(sum(attributes[name] * weights[name] for name in PLAYER_ATTRIBUTES))
+
+
+def player_match_rating(player):
+    base = player.get("rating", 50) * 0.35 + calculate_player_rating(player) * 0.65
+    fitness = player.get("fitness", 100)
+    morale = player.get("morale", 70)
+    return base * (0.72 + fitness / 400) * (0.9 + morale / 1000)
+
+
+def best_eleven(club):
+    available = [player for player in club["squad"] if player.get("injury_weeks", 0) == 0 and player.get("suspension_weeks", 0) == 0]
+    selected = []
+    role_groups = {
+        "KL": {"KL"},
+        "SĞB": {"SĞB", "SLB", "STP"}, "SLB": {"SLB", "SĞB", "STP"},
+        "STP": {"STP", "SĞB", "SLB"},
+        "DOS": {"DOS", "OS", "OOS"}, "OS": {"OS", "DOS", "OOS"}, "OOS": {"OOS", "OS", "DOS"},
+        "KY": {"KY", "SF", "SNT"}, "SNT": {"SNT", "SF", "KY"}, "SF": {"SF", "SNT", "KY"},
+    }
+    for role in formation_details(club)[2]:
+        candidates = [player for player in available if player["position"] == role]
+        if not candidates:
+            candidates = [player for player in available if player["position"] in role_groups.get(role, set())]
+        if not candidates:
+            candidates = available
+        if candidates:
+            player = max(candidates, key=lambda item: (item["rating"], item["fitness"], item["morale"]))
+            selected.append(player)
+            available.remove(player)
+    return selected
+
+
+def suggested_team_roles(club):
+    candidates = best_eleven(club)
+    if not candidates:
+        return {"captain": None, "penalty": None, "free_kick": None, "corner": None}
+    return {
+        "captain": max(candidates, key=lambda p: p["attributes"]["stamina"] + p["attributes"]["passing"] + p["attributes"]["physical"])["id"],
+        "penalty": max(candidates, key=lambda p: p["attributes"]["shooting"])["id"],
+        "free_kick": max(candidates, key=lambda p: p["attributes"]["shooting"] + p["attributes"]["passing"])["id"],
+        "corner": max(candidates, key=lambda p: p["attributes"]["passing"] + p["attributes"]["dribbling"])["id"],
+    }
+
+
+def ensure_management_data(club):
+    club.setdefault("formation", "4-4-2")
+    club.setdefault("mentality", "Dengeli")
+    club.setdefault("pressing", "Normal")
+    club.setdefault("tempo", "Normal")
+    club.setdefault("passing_style", "Dengeli")
+    club.setdefault("width", "Dengeli")
+    club.setdefault("defensive_line", "Normal")
+    club.setdefault("marking", "Alan")
+    club.setdefault("transition", "Dengeli")
+    club.setdefault("stadium_capacity", max(4500, int(club.get("strength", 40) * 520 + 10000)))
+    club.setdefault("ticket_price", max(100, int(club.get("strength", 40) * 4)))
+    club.setdefault("weekly_sponsorship", max(12000, club.get("strength", 40) ** 2 * 20))
+    club.setdefault("board_confidence", 65)
+    club.setdefault("season_revenue", 0)
+    club.setdefault("season_wages", 0)
+    club.setdefault("facilities", {"training": 1, "academy": 1, "medical": 1, "scouting": 1})
+    for player in club["squad"]:
+        player.setdefault("injury_weeks", 0)
+        ensure_player_attributes(player)
+    valid_ids = {player["id"] for player in club["squad"]}
+    lineup = [player_id for player_id in club.get("lineup", []) if player_id in valid_ids]
+    if not lineup:
+        lineup = [player["id"] for player in best_eleven(club)]
+    club["lineup"] = lineup[:11]
+    valid_lineup = set(club["lineup"])
+    defaults = suggested_team_roles(club)
+    roles = club.setdefault("team_roles", {})
+    for role, player_id in defaults.items():
+        if roles.get(role) not in valid_lineup:
+            roles[role] = player_id
+
+
+def manage_team_roles(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    roles = [("1", "Kaptan", "captain"), ("2", "Penaltıcı", "penalty"), ("3", "Serbest vuruş", "free_kick"), ("4", "Korner", "corner")]
+    players = sorted(club["squad"], key=lambda player: squad_sort_key(club, player))
+    show_squad(state)
+    for key, label, role in roles:
+        current = next((player["name"] for player in players if player["id"] == club["team_roles"].get(role)), "Otomatik")
+        print(f"{key}) {label} | Mevcut: {current}")
+    print("Rol seçmek için görev numarası, geri dönmek için Enter")
+    selected_role = input("> ").strip()
+    mapping = {key: (label, role) for key, label, role in roles}
+    if selected_role not in mapping:
+        return
+    label, role = mapping[selected_role]
+    player_choice = input(f"{label} olacak oyuncu numarası: ").strip()
+    if not player_choice.isdigit() or not 1 <= int(player_choice) <= len(players):
+        print("Geçersiz oyuncu numarası.")
+        return
+    player = players[int(player_choice) - 1]
+    if player["injury_weeks"] or player["suspension_weeks"]:
+        print("Sakat veya cezalı oyuncuya görev verilemez.")
+        return
+    club["team_roles"][role] = player["id"]
+    print(f"{player['name']} takımın {label.lower()} sorumlusu oldu.")
+
+
+def starting_eleven(club):
+    ensure_management_data(club)
+    players = {player["id"]: player for player in club["squad"]}
+    starters = [players[player_id] for player_id in club["lineup"] if player_id in players and players[player_id]["injury_weeks"] == 0 and players[player_id]["suspension_weeks"] == 0]
+    selected_ids = {player["id"] for player in starters}
+    reserves = [player for player in best_eleven(club) if player["id"] not in selected_ids]
+    reserves.extend(sorted(
+        (player for player in club["squad"] if player["id"] not in selected_ids and player not in reserves and player["injury_weeks"] == 0 and player["suspension_weeks"] == 0),
+        key=lambda player: player["rating"], reverse=True,
+    ))
+    return (starters + reserves)[:11]
+
+
+def manage_squad(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    while True:
+        show_squad(state)
+        print("\nNumara: ilk 11'e al/çıkar | A: en iyi 11 | P: oyuncu profili | Enter: geri")
+        choice = input("> ").strip().lower()
+        if not choice:
+            if len(club["lineup"]) < 11:
+                print("Kadrodan çıkmadan önce ilk 11'i 11 oyuncuya tamamla.")
+                continue
+            return
+        if choice == "a":
+            available = [player for player in club["squad"] if player["injury_weeks"] == 0 and player["suspension_weeks"] == 0]
+            if len(available) < 11:
+                print("İlk 11 için en az 11 sağlıklı oyuncu gerekli.")
+                continue
+            club["lineup"] = [player["id"] for player in best_eleven(club)]
+            print("Dizilişe rol uyumuyla en iyi sağlıklı 11 oyuncu seçildi.")
+            continue
+        players = sorted(club["squad"], key=lambda item: squad_sort_key(club, item))
+        if choice == "p":
+            player_choice = input("Profilini görmek için oyuncu numarası: ").strip()
+            if player_choice.isdigit() and 1 <= int(player_choice) <= len(players):
+                show_player_profile(players[int(player_choice) - 1])
+            else:
+                print("Geçersiz oyuncu numarası.")
+            input("Kadroya dönmek için Enter: ")
+            continue
+        if not choice.isdigit() or not 1 <= int(choice) <= len(players):
+            print("Geçersiz oyuncu numarası.")
+            continue
+        player = players[int(choice) - 1]
+        if player["injury_weeks"]:
+            print(f"{player['name']} sakat ve ilk 11'e alınamaz.")
+            continue
+        if player["suspension_weeks"]:
+            print(f"{player['name']} cezalı ve ilk 11'e alınamaz.")
+            continue
+        if player["id"] in club["lineup"]:
+            club["lineup"].remove(player["id"])
+        elif len(club["lineup"]) >= 11:
+            print("İlk 11 dolu. Önce çıkarmak istediğin oyuncuyu seç.")
+        else:
+            club["lineup"].append(player["id"])
+
+
+def manage_tactics(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    print(f"\nAktif taktik: {club['formation']} | {club['mentality']} | {club['pressing']} pres | {club['tempo']} tempo")
+    print("Diziliş seç:")
+    for key, details in FORMATIONS.items():
+        print(f"{key:>2}) {details[0]}")
+    choice = input("> ").strip()
+    if choice in FORMATIONS:
+        club["formation"] = FORMATIONS[choice][0]
+    settings = [
+        ("Zihniyet", "mentality", MENTALITIES),
+        ("Pres", "pressing", PRESSING),
+        ("Tempo", "tempo", TEMPOS),
+        ("Pas stili", "passing_style", PASSING_STYLES),
+        ("Hücum genişliği", "width", WIDTHS),
+        ("Savunma çizgisi", "defensive_line", DEFENSIVE_LINES),
+        ("Markaj", "marking", MARKING),
+        ("Top geçişi", "transition", TRANSITIONS),
+    ]
+    for label, field, options in settings:
+        print(f"{label} (mevcut: {club[field]}): " + "  ".join(f"{key}) {name}" for key, (name, _) in options.items()))
+        choice = input("> ").strip()
+        if choice in options:
+            club[field] = options[choice][0]
+    print(f"Taktikler kaydedildi: {club['formation']} | {club['mentality']} | pres {club['pressing']} | tempo {club['tempo']} | {club['passing_style']} | {club['width']} oyun | {club['defensive_line']} savunma | {club['marking']} markaj | {club['transition']}")
 
 
 def team_rating(club):
-    squad = sorted(club["squad"], key=lambda player: player["rating"], reverse=True)[:11]
+    squad = starting_eleven(club)
     if not squad:
         return 20
-    return sum(player["rating"] * (0.75 + player["fitness"] / 400) for player in squad) / len(squad)
+    required_roles = {}
+    selected_roles = {}
+    for role in formation_details(club)[2]:
+        required_roles[role] = required_roles.get(role, 0) + 1
+    for player in squad:
+        role = player["position"]
+        selected_roles[role] = selected_roles.get(role, 0) + 1
+    matched_roles = sum(min(required, selected_roles.get(role, 0)) for role, required in required_roles.items())
+    balance_penalty = (len(squad) - matched_roles) * 1.1
+    mentality_factor = next((factor for name, factor in MENTALITIES.values() if name == club["mentality"]), 1.0)
+    pressing_factor = next((factor for name, factor in PRESSING.values() if name == club["pressing"]), 1.0)
+    tempo_factor = next((factor for name, factor in TEMPOS.values() if name == club["tempo"]), 1.0)
+    passing_factor = next((factor for name, factor in PASSING_STYLES.values() if name == club["passing_style"]), 1.0)
+    width_factor = next((factor for name, factor in WIDTHS.values() if name == club["width"]), 1.0)
+    line_factor = next((factor for name, factor in DEFENSIVE_LINES.values() if name == club["defensive_line"]), 1.0)
+    marking_factor = next((factor for name, factor in MARKING.values() if name == club["marking"]), 1.0)
+    transition_factor = next((factor for name, factor in TRANSITIONS.values() if name == club["transition"]), 1.0)
+    base_rating = sum(player_match_rating(player) for player in squad) / len(squad)
+    return max(15, (base_rating - balance_penalty) * mentality_factor * pressing_factor * tempo_factor * passing_factor * width_factor * line_factor * marking_factor * transition_factor)
+
+
+def tactical_profile(club):
+    attack = {"Temkinli": 0.96, "Dengeli": 1.0, "Hücum": 1.06}.get(club.get("mentality"), 1.0)
+    defense = {"Temkinli": 1.06, "Dengeli": 1.0, "Hücum": 0.95}.get(club.get("mentality"), 1.0)
+    pressing = club.get("pressing", "Normal")
+    attack *= {"Düşük": 0.99, "Normal": 1.0, "Yüksek": 1.02}.get(pressing, 1.0)
+    defense *= {"Düşük": 0.98, "Normal": 1.0, "Yüksek": 1.03}.get(pressing, 1.0)
+    tempo = club.get("tempo", "Normal")
+    attack *= {"Yavaş": 0.97, "Normal": 1.0, "Hızlı": 1.04}.get(tempo, 1.0)
+    defense *= {"Yavaş": 1.03, "Normal": 1.0, "Hızlı": 0.98}.get(tempo, 1.0)
+    passing = club.get("passing_style", "Dengeli")
+    attack *= {"Kısa pas": 1.0, "Dengeli": 1.0, "Direkt": 1.035}.get(passing, 1.0)
+    defense *= {"Kısa pas": 1.02, "Dengeli": 1.0, "Direkt": 0.99}.get(passing, 1.0)
+    wide_players = sum(player["position"] == "KY" for player in starting_eleven(club))
+    width = club.get("width", "Dengeli")
+    attack *= {"Dar": 0.99, "Dengeli": 1.0, "Geniş": 1.035 if wide_players >= 2 else 1.01}.get(width, 1.0)
+    defensive_line = club.get("defensive_line", "Normal")
+    defense *= {"Derin": 1.05, "Normal": 1.0, "Önde": 1.0}.get(defensive_line, 1.0)
+    counter_risk = 0.06 if defensive_line == "Önde" else 0.0
+    defense *= 1.025 if club.get("marking") == "Adam" else 1.0
+    transition = club.get("transition", "Dengeli")
+    attack *= {"Topa sahip ol": 0.99, "Dengeli": 1.0, "Kontra": 1.04}.get(transition, 1.0)
+    defense *= {"Topa sahip ol": 1.025, "Dengeli": 1.0, "Kontra": 0.99}.get(transition, 1.0)
+    return attack, defense, counter_risk
 
 
 def simulate_score(home, away):
     strength_difference = team_rating(home) - team_rating(away) + 3
-    home_average = max(0.35, min(2.4, 1.25 + strength_difference / 35))
-    away_average = max(0.25, min(2.0, 1.05 - strength_difference / 40))
+    home_attack, home_defense, home_risk = tactical_profile(home)
+    away_attack, away_defense, away_risk = tactical_profile(away)
+    if home.get("scouting_target") == away["id"]:
+        home_attack *= 1.035
+        away_attack *= 0.98
+    if away.get("scouting_target") == home["id"]:
+        away_attack *= 1.035
+        home_attack *= 0.98
+    home_average = (1.25 + strength_difference / 35) * home_attack / away_defense * (1 + away_risk)
+    away_average = (1.05 - strength_difference / 40) * away_attack / home_defense * (1 + home_risk)
+    home_average = max(0.35, min(2.4, home_average))
+    away_average = max(0.25, min(2.0, away_average))
     weights = [0.18, 0.38, 0.27, 0.12, 0.05]
     home_weights = [weight * (1.55 / home_average) ** goals for goals, weight in enumerate(weights)]
     away_weights = [weight * (1.15 / away_average) ** goals for goals, weight in enumerate(weights)]
@@ -395,43 +793,386 @@ def update_table(table, home_id, away_id, home_goals, away_goals):
 
 def record_match(home, away, home_goals, away_goals):
     for club, scored, conceded in ((home, home_goals, away_goals), (away, away_goals, home_goals)):
-        squad = club["squad"]
-        weights = [3 if player["position"] in ("SF", "SNT", "KY") else 2 if player["position"] in ("OS", "OOS") else 1 for player in squad]
+        squad = starting_eleven(club) or club["squad"]
+        for player in squad:
+            player["appearances"] += 1
+        weights = [
+            max(1, player["attributes"]["shooting"] * 1.5 + player["attributes"]["pace"] * 0.3 + player["attributes"]["physical"] * 0.2)
+            for player in squad
+        ]
+        roles = club.get("team_roles", {})
+        penalty_taker = next((player for player in squad if player["id"] == roles.get("penalty")), None)
         for _ in range(scored):
-            scorer = random.choices(squad, weights=weights)[0]
+            scorer = penalty_taker if penalty_taker and random.random() < 0.12 else random.choices(squad, weights=weights)[0]
             scorer["goals"] += 1
             assist_options = [player for player in squad if player["id"] != scorer["id"]]
             if assist_options:
-                random.choice(assist_options)["assists"] += 1
+                assist_weights = [
+                    max(1, player["attributes"]["passing"] + player["attributes"]["dribbling"] * 0.25 + (12 if player["id"] in (roles.get("free_kick"), roles.get("corner")) else 0))
+                    for player in assist_options
+                ]
+                random.choices(assist_options, weights=assist_weights)[0]["assists"] += 1
+        if conceded == 0:
+            for player in squad:
+                if player["position"] in ("KL", "STP", "SLB", "SĞB", "DOS"):
+                    player["clean_sheets"] += 1
         morale_change = 2 if scored > conceded else -2 if scored < conceded else 1
+        high_press = club.get("pressing", "Normal") == "Yüksek"
         for player in squad:
-            player["morale"] = max(0, min(100, player["morale"] + morale_change))
+            captain_bonus = 1 if player["id"] == roles.get("captain") else 0
+            player["morale"] = max(0, min(100, player["morale"] + morale_change + captain_bonus))
+            red_chance = 0.0015 + (0.001 if high_press else 0)
+            yellow_chance = 0.026 + (0.012 if high_press else 0) + max(0, 50 - player["attributes"]["physical"]) / 4000
+            if random.random() < red_chance:
+                player["red_cards"] += 1
+                player["suspension_weeks"] = max(1, player["suspension_weeks"])
+            elif random.random() < yellow_chance:
+                player["yellow_cards"] += 1
+                player["season_yellows"] += 1
+                if player["season_yellows"] >= 5:
+                    player["season_yellows"] = 0
+                    player["suspension_weeks"] = max(1, player["suspension_weeks"])
+
+
+def match_statistics(home, away, home_goals, away_goals):
+    home_players = starting_eleven(home)
+    away_players = starting_eleven(away)
+    home_passing = sum(player["attributes"]["passing"] for player in home_players) / max(1, len(home_players))
+    away_passing = sum(player["attributes"]["passing"] for player in away_players) / max(1, len(away_players))
+    home_possession = max(28, min(72, round(50 + (home_passing - away_passing) * 0.45 + random.randint(-5, 5))))
+    home_shots = max(home_goals, random.randint(7, 16) + round(tactical_profile(home)[0] - 1))
+    away_shots = max(away_goals, random.randint(6, 15) + round(tactical_profile(away)[0] - 1))
+    home_target = max(home_goals, min(home_shots, round(home_shots * random.uniform(0.3, 0.52))))
+    away_target = max(away_goals, min(away_shots, round(away_shots * random.uniform(0.3, 0.52))))
+    home_accuracy = max(62, min(94, round(69 + home_passing / 9 + (4 if home.get("passing_style") == "Kısa pas" else 0))))
+    away_accuracy = max(62, min(94, round(69 + away_passing / 9 + (4 if away.get("passing_style") == "Kısa pas" else 0))))
+    home_xg = round(home_goals * 0.62 + max(0, home_target - home_goals) * 0.22 + max(0, home_shots - home_target) * 0.045, 2)
+    away_xg = round(away_goals * 0.62 + max(0, away_target - away_goals) * 0.22 + max(0, away_shots - away_target) * 0.045, 2)
+    return {
+        "possession": [home_possession, 100 - home_possession],
+        "shots": [home_shots, away_shots],
+        "shots_on_target": [home_target, away_target],
+        "pass_accuracy": [home_accuracy, away_accuracy],
+        "corners": [random.randint(2, 9), random.randint(2, 9)],
+        "fouls": [random.randint(7, 17), random.randint(7, 17)],
+        "attendance": match_attendance(home, away),
+        "xg": [home_xg, away_xg],
+    }
+
+
+def match_attendance(home, away):
+    capacity = home["stadium_capacity"]
+    reference_price = max(1, int(home.get("strength", 40) * 4))
+    price_ratio = home["ticket_price"] / reference_price
+    popularity = 0.34 + home.get("strength", 40) / 250 + away.get("strength", 40) / 800
+    price_factor = 1 / max(0.55, 1 + (price_ratio - 1) * 0.75)
+    return max(800, min(capacity, int(capacity * popularity * price_factor)))
+
+
+def set_ticket_price(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    reference = max(1, int(club.get("strength", 40) * 4))
+    print(f"\nStadyum kapasitesi: {club['stadium_capacity']:,} | Mevcut bilet: {club['ticket_price']:,} TL | Önerilen: {reference:,} TL")
+    choice = input("Yeni bilet fiyatı (50-5000 TL, Enter iptal): ").strip()
+    if not choice:
+        return
+    if not choice.isdigit() or not 50 <= int(choice) <= 5000:
+        print("Bilet fiyatı 50-5000 TL arasında olmalı.")
+        return
+    club["ticket_price"] = int(choice)
+    print(f"Bilet fiyatı {club['ticket_price']:,} TL olarak ayarlandı.")
+
+
+def show_facilities(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    names = {"training": "Antrenman merkezi", "academy": "Altyapı akademisi", "medical": "Sağlık ekibi", "scouting": "Scouting ağı"}
+    print("\nKulüp tesisleri")
+    for key, name in names.items():
+        level = club["facilities"][key]
+        base_cost = next(item[2] for item in FACILITIES.values() if item[1] == key)
+        if level < 5:
+            print(f"{name}: seviye {level}/5 | sonraki yükseltme {base_cost * (level + 1) ** 2:,} TL")
+        else:
+            print(f"{name}: seviye 5/5 | maksimum")
+
+
+def upgrade_facility(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    show_facilities(state)
+    choice = input("Yükseltilecek tesis numarası (Enter iptal): ").strip()
+    if not choice:
+        return
+    if choice not in FACILITIES:
+        print("Geçersiz tesis seçimi.")
+        return
+    name, key, base_cost = FACILITIES[choice]
+    level = club["facilities"][key]
+    if level >= 5:
+        print("Bu tesis maksimum seviyede.")
+        return
+    cost = base_cost * (level + 1) ** 2
+    if club["budget"] < cost:
+        print(f"Bütçe yetersiz: {cost:,} TL gerekli.")
+        return
+    club["budget"] -= cost
+    club["facilities"][key] += 1
+    print(f"{name} seviye {level + 1} oldu. Harcama: {cost:,} TL.")
+
+
+def next_opponent(state):
+    club = user_club(state)
+    if state["week"] >= len(state["schedules"][club["league_id"]]):
+        return None
+    fixtures = state["schedules"][club["league_id"]][state["week"]]
+    for home_id, away_id in fixtures:
+        if club["id"] == home_id:
+            return state["clubs"][away_id]
+        if club["id"] == away_id:
+            return state["clubs"][home_id]
+    return None
+
+
+def scout_next_opponent(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    opponent = next_opponent(state)
+    if opponent is None:
+        print("Sıradaki lig rakibi bulunamadı.")
+        return
+    level = club["facilities"]["scouting"]
+    cost = 20000 + level * 12000
+    if club["budget"] < cost:
+        print(f"Scouting raporu için bütçe yetersiz ({cost:,} TL gerekli).")
+        return
+    club["budget"] -= cost
+    club["scouting_target"] = opponent["id"]
+    squad = starting_eleven(opponent)
+    attributes = list(PLAYER_ATTRIBUTES)
+    averages = {attribute: round(sum(player["attributes"][attribute] for player in squad) / max(1, len(squad))) for attribute in attributes}
+    threat = max(squad, key=lambda player: player["attributes"]["shooting"] + player["attributes"]["pace"] * 0.6 + player["attributes"]["dribbling"] * 0.4)
+    print(f"\nRakip raporu: {opponent['name']} | Takım gücü {team_rating(opponent):.1f} | Diziliş {opponent.get('formation', '4-4-2')}")
+    if level >= 2:
+        print("İlk 11 ortalamaları: " + " | ".join(f"{PLAYER_ATTRIBUTES[a]} {averages[a]}" for a in attributes))
+    if level >= 3:
+        print(f"Öne çıkan hücum oyuncusu: {threat['name']} ({threat['position']}) | Şut {threat['attributes']['shooting']} | Hız {threat['attributes']['pace']}")
+    weak_area = min(("defending", "physical", "stamina"), key=lambda attribute: averages[attribute])
+    print(f"Öneri: rakibin görece zayıf alanı {PLAYER_ATTRIBUTES[weak_area].lower()} ({averages[weak_area]}). Rapor maliyeti {cost:,} TL.")
+    state.setdefault("scouting_reports", {})[opponent["id"]] = {
+        "week": state["week"], "team_rating": team_rating(opponent), "averages": averages,
+        "threat": threat["id"],
+    }
+
+
+def renew_contract(state):
+    club = user_club(state)
+    ensure_management_data(club)
+    show_squad(state)
+    choice = input("Sözleşme yenilenecek oyuncu numarası (Enter iptal): ").strip()
+    if not choice:
+        return
+    players = sorted(club["squad"], key=lambda player: squad_sort_key(club, player))
+    if not choice.isdigit() or not 1 <= int(choice) <= len(players):
+        print("Geçersiz oyuncu numarası.")
+        return
+    player = players[int(choice) - 1]
+    demand = max(player["wage"], int(player["rating"] * 190 * (1.15 if player["morale"] < 45 else 1.0)))
+    print(f"{player['name']} mevcut maaş {player['wage']:,} TL/hafta; yaklaşık talep {demand:,} TL/hafta.")
+    wage_input = input("Teklif edeceğin haftalık maaş: ").strip()
+    term_input = input("Sözleşme süresi (1-5 sezon): ").strip()
+    if not wage_input.isdigit() or not term_input.isdigit() or not 1 <= int(term_input) <= 5:
+        print("Maaş ve sözleşme süresi geçerli olmalı.")
+        return
+    offered_wage = int(wage_input)
+    signing_bonus = offered_wage * 2
+    if offered_wage < demand:
+        player["morale"] = max(0, player["morale"] - 3)
+        print("Oyuncu teklifi reddetti; morali düştü.")
+    elif club["budget"] < signing_bonus:
+        print(f"İmza bonusu için bütçe yetersiz ({signing_bonus:,} TL gerekli).")
+    else:
+        club["budget"] -= signing_bonus
+        player["wage"] = offered_wage
+        player["contract_years"] = int(term_input)
+        player["morale"] = min(100, player["morale"] + 5)
+        print(f"Sözleşme yenilendi: {int(term_input)} sezon, {offered_wage:,} TL/hafta, {signing_bonus:,} TL imza bonusu.")
+
+
+def board_review(world, state, placements):
+    club = user_club(state)
+    league_id = club["league_id"]
+    table_order = placements[league_id]
+    place = table_order.index(club["id"]) + 1
+    peer_strengths = sorted(
+        (team["strength"] for team in state["clubs"].values() if team["league_id"] == league_id),
+        reverse=True,
+    )
+    expected_place = peer_strengths.index(club["strength"]) + 1
+    league_size = len(table_order)
+    target_place = 2 if expected_place <= 2 else max(4, (league_size + 1) // 2) if expected_place <= (league_size + 1) // 2 else league_size - 1
+    club["board_target_place"] = target_place
+    success = place <= target_place
+    confidence_change = 9 if success else -min(18, 5 + (place - target_place) * 2)
+    club["board_confidence"] = max(0, min(100, club["board_confidence"] + confidence_change))
+    reward = max(0, int(club["budget"] * (0.08 if success else 0.0)))
+    club["budget"] += reward
+    result = "karşılandı" if success else "karşılanamadı"
+    print(f"Yönetim kurulu: hedef {target_place}. sıra, sezon {place}. sırada bitti; hedef {result}.")
+    print(f"Yönetim güveni {club['board_confidence']}/100" + (f" | Başarı bonusu {reward:,} TL" if reward else ""))
+
+
+def process_contracts(state):
+    user_id = state["user_club"]
+    state.setdefault("market", [])
+    for club_id, club in state["clubs"].items():
+        ensure_management_data(club)
+        expired = []
+        for player in club["squad"]:
+            player["contract_years"] = max(0, player["contract_years"] - 1)
+            if player["contract_years"] == 0:
+                expired.append(player)
+        for player in expired:
+            if club_id == user_id and len(club["squad"]) > 11:
+                club["squad"].remove(player)
+                player["free_agent"] = True
+                player["value"] = 0
+                state["market"].append(player)
+                print(f"Sözleşmesi biten {player['name']} serbest kaldı.")
+            elif club_id == user_id:
+                player["contract_years"] = 1
+                player["wage"] = int(player["wage"] * 1.1)
+                print(f"Kadro 11'in altına düşmesin diye {player['name']} ile zorunlu 1 yıllık uzatma yapıldı.")
+            elif player["morale"] >= 42 and club["budget"] > 0:
+                player["contract_years"] = random.randint(1, 3)
+                player["wage"] = int(player["wage"] * 1.06)
+            elif len(club["squad"]) > 11:
+                club["squad"].remove(player)
+                club["squad"].append(new_player(player["position"], club["strength"]))
+            else:
+                player["contract_years"] = 1
+
+
+def show_match_history(state):
+    history = state.get("match_history", [])
+    if not history:
+        print("\nHenüz maç geçmişi yok.")
+        return
+    print("\nSon maçlar")
+    for match in history[-10:]:
+        stats = match["stats"]
+        print(f"{match['season']} H{match['week']:>2} | {match['home_name']} {match['score'][0]}-{match['score'][1]} {match['away_name']} | xG {stats['xg'][0]:.2f}-{stats['xg'][1]:.2f} | Top {stats['possession'][0]}%-{stats['possession'][1]}%")
+
+
+def show_player_leaders(world, state):
+    league_id = user_club(state)["league_id"]
+    league = current_league(world, league_id)
+    players = [player for club in state["clubs"].values() if club["league_id"] == league_id for player in club["squad"]]
+    categories = [
+        ("Gol krallığı", "goals"),
+        ("Asist krallığı", "assists"),
+        ("En çok clean sheet", "clean_sheets"),
+        ("Maçın oyuncusu", "player_of_match"),
+    ]
+    print(f"\n{league['name']} oyuncu istatistikleri")
+    for label, field in categories:
+        leaders = sorted((player for player in players if player.get(field, 0) > 0), key=lambda player: (player[field], player["appearances"]), reverse=True)[:5]
+        print(f"\n{label}")
+        if not leaders:
+            print("Henüz istatistik yok.")
+        for rank, player in enumerate(leaders, 1):
+            club = next(team for team in state["clubs"].values() if player in team["squad"])
+            print(f"{rank}. {player['name']:<24.24} {club['name']:<24.24} {player[field]} | Maç {player['appearances']}")
 
 
 def play_week(world, state):
     state["week"] += 1
     user_id = state["user_club"]
     user_match = None
+    injured_before_week = {
+        player["id"]
+        for club in state["clubs"].values()
+        for player in club["squad"]
+        if player.get("injury_weeks", 0) > 0
+    }
+    suspended_before_week = {
+        player["id"]
+        for club in state["clubs"].values()
+        for player in club["squad"]
+        if player.get("suspension_weeks", 0) > 0
+    }
     for league in world["leagues"]:
         league_id = league["id"]
         for home_id, away_id in state["schedules"][league_id][state["week"] - 1]:
             home, away = state["clubs"][home_id], state["clubs"][away_id]
             home_goals, away_goals = simulate_score(home, away)
+            if home.get("scouting_target") == away_id:
+                home.pop("scouting_target", None)
+            if away.get("scouting_target") == home_id:
+                away.pop("scouting_target", None)
             update_table(state["tables"][league_id], home_id, away_id, home_goals, away_goals)
             record_match(home, away, home_goals, away_goals)
             if user_id in (home_id, away_id):
                 user_match = (home_id, away_id, home_goals, away_goals)
-            home["budget"] += 45000 + home_goals * 18000
-            away["budget"] += 25000 + away_goals * 12000
+            attendance = match_attendance(home, away)
+            gate_income = int(attendance * home["ticket_price"] * 0.38)
+            home_income = gate_income + 45000 + home_goals * 18000 + home["weekly_sponsorship"]
+            away_income = 25000 + away_goals * 12000 + int(away["weekly_sponsorship"] * 0.25)
+            home_wages = sum(player["wage"] for player in home["squad"])
+            away_wages = sum(player["wage"] for player in away["squad"])
+            home["budget"] += home_income - home_wages
+            away["budget"] += away_income - away_wages
+            home["season_revenue"] += home_income
+            away["season_revenue"] += away_income
+            home["season_wages"] += home_wages
+            away["season_wages"] += away_wages
             for club in (home, away):
+                starters = starting_eleven(club)
+                starter_ids = {player["id"] for player in starters}
+                high_press = club.get("pressing", "Normal") == "Yüksek"
+                fast_tempo = club.get("tempo", "Normal") == "Hızlı"
                 for player in club["squad"]:
-                    player["fitness"] = max(45, player["fitness"] - random.randint(2, 6))
-    club = user_club(state)
-    club["budget"] -= sum(player["wage"] for player in club["squad"])
-    for player in club["squad"]:
-        player["fitness"] = min(100, player["fitness"] + random.randint(4, 8))
+                    if player["id"] in starter_ids:
+                        fatigue = random.randint(4, 8) + int(high_press) + int(fast_tempo) - player["attributes"]["stamina"] // 24
+                        player["fitness"] = max(35, player["fitness"] - max(1, fatigue))
+                    else:
+                        player["fitness"] = min(100, player["fitness"] + random.randint(3, 7))
+                medical_level = club.get("facilities", {}).get("medical", 1)
+                injury_chance = max(0.002, 0.006 + (0.012 if high_press else 0) + max(0, 60 - sum(p["attributes"]["stamina"] for p in starters) / max(1, len(starters))) / 5000 - medical_level * 0.001)
+                for player in starters:
+                    injury_risk = injury_chance + max(0, 55 - player["attributes"]["physical"]) / 4000
+                    if random.random() < injury_risk:
+                        player["injury_weeks"] = random.choices((1, 2, 3), weights=(65, 30, 5))[0]
+                        if club["id"] == user_id:
+                            print(f"Sakatlık: {player['name']} {player['injury_weeks']} hafta sahalardan uzak kalacak.")
+                        break
+    for club in state["clubs"].values():
+        for player in club["squad"]:
+            if player["id"] in injured_before_week:
+                recovery = 2 if club.get("facilities", {}).get("medical", 1) >= 4 else 1
+                player["injury_weeks"] = max(0, player["injury_weeks"] - recovery)
+            if player["id"] in suspended_before_week:
+                player["suspension_weeks"] = max(0, player["suspension_weeks"] - 1)
     home_id, away_id, home_goals, away_goals = user_match
     print(f"\nHafta {state['week']}: {club_name(state, home_id)} {home_goals} - {away_goals} {club_name(state, away_id)}")
+    home, away = state["clubs"][home_id], state["clubs"][away_id]
+    stats = match_statistics(home, away, home_goals, away_goals)
+    print(f"Şut {stats['shots'][0]}-{stats['shots'][1]} | İsabetli {stats['shots_on_target'][0]}-{stats['shots_on_target'][1]} | xG {stats['xg'][0]:.2f}-{stats['xg'][1]:.2f}")
+    print(f"Topa sahip olma {stats['possession'][0]}%-{stats['possession'][1]}% | Pas isabeti {stats['pass_accuracy'][0]}%-{stats['pass_accuracy'][1]}% | Korner {stats['corners'][0]}-{stats['corners'][1]} | Faul {stats['fouls'][0]}-{stats['fouls'][1]}")
+    print(f"Seyirci {stats['attendance']:,} | Kapı geliri {stats['attendance'] * home['ticket_price'] * 0.38:,.0f} TL")
+    participants = starting_eleven(home) + starting_eleven(away)
+    man_of_the_match = max(participants, key=lambda player: player_match_rating(player) + player["goals"] * 0.35 + player["assists"] * 0.25)
+    man_of_the_match["player_of_match"] += 1
+    print(f"Maçın oyuncusu: {man_of_the_match['name']} ({POSITION_LABELS.get(man_of_the_match['position'], man_of_the_match['position'])})")
+    state.setdefault("match_history", []).append({
+        "season": state["season"], "week": state["week"],
+        "home": home_id, "away": away_id,
+        "home_name": home["name"], "away_name": away["name"],
+        "score": [home_goals, away_goals], "stats": stats,
+        "player_of_match": man_of_the_match["id"],
+    })
+    state["match_history"] = state["match_history"][-100:]
     show_table(world, state)
     advance_champions_league(state)
     if state["week"] == 14:
@@ -457,6 +1198,7 @@ def finish_season(world, state):
                     moves[club_id] = league_ids[index + 1]
     user_country = user_club(state)["country_id"]
     champion_id = national_champions[user_country]
+    board_review(world, state, placements)
     state["history"].append({"season": state["season"], "national_champions": national_champions})
     print(f"\n{state['season']} sezonu tamamlandı. {next(country['name'] for country in world['countries'] if country['id'] == user_country)} şampiyonu: {club_name(state, champion_id)}")
     for club_id, league_id in moves.items():
@@ -469,33 +1211,70 @@ def finish_season(world, state):
         state["tables"][league_id] = blank_table(club_ids)
         state["schedules"][league_id] = make_schedule(club_ids)
     for club in state["clubs"].values():
+        club["season_revenue"] = 0
+        club["season_wages"] = 0
         for player in club["squad"]:
             player["age"] += 1
             player["fitness"] = min(100, player["fitness"] + 25)
+            player["season_yellows"] = 0
+            seasonal_player_development(player)
+            process_contracts(state)
     state["champions_league"] = start_champions_league(world, state)
+
+
+def seasonal_player_development(player):
+    attributes = ensure_player_attributes(player)
+    age = player["age"]
+    if age <= 24 and player["rating"] < player["potential"]:
+        growth_chance = min(0.7, 0.35 + (player["potential"] - player["rating"]) / 100)
+        if random.random() < growth_chance:
+            attribute = random.choice(tuple(attributes))
+            attributes[attribute] = min(95, attributes[attribute] + 1)
+    elif age >= 30:
+        decline_chance = min(0.65, 0.12 + (age - 30) * 0.07)
+        if random.random() < decline_chance:
+            attribute = random.choice(("pace", "stamina", "physical"))
+            attributes[attribute] = max(10, attributes[attribute] - 1)
+    player["rating"] = max(15, min(95, calculate_player_rating(player)))
+    player["value"] = player["rating"] ** 2 * (650 if age < 21 else 850)
+    player["wage"] = max(player["wage"], player["rating"] * 170)
 
 
 def train_team(state):
     club = user_club(state)
-    print("\nAntrenman seç: 1) Teknik  2) Fizik  3) Taktik")
+    print("\nAntrenman seç: 1) Teknik  2) Fizik  3) Şut  4) Defans  5) Taktik")
     choice = input("> ").strip()
     if choice not in TRAINING_AREAS:
         print("Geçersiz antrenman seçimi.")
         return
-    area = TRAINING_AREAS[choice]
-    eligible = [player for player in club["squad"] if player["rating"] < player["potential"]]
-    if not eligible:
-        print("Gelişime açık oyuncu kalmadı.")
+    area, attributes_to_train = TRAINING_AREAS[choice]
+    show_squad(state)
+    player_choice = input("Antrenman yapılacak oyuncu numarası: ").strip()
+    players = sorted(club["squad"], key=lambda item: squad_sort_key(club, item))
+    if not player_choice.isdigit() or not 1 <= int(player_choice) <= len(players):
+        print("Geçersiz oyuncu numarası.")
         return
-    player = min(eligible, key=lambda item: (item["rating"] / max(1, item["potential"]), -item["potential"]))
-    player["fitness"] = max(45, player["fitness"] - 4)
-    player["morale"] = min(100, player["morale"] + 2)
-    if random.random() < (0.55 if player["age"] < 25 else 0.28):
-        player["rating"] += 1
+    player = players[int(player_choice) - 1]
+    if player["injury_weeks"]:
+        print("Sakat oyuncu antrenmana katılamaz.")
+        return
+    attributes = player["attributes"]
+    target_attribute = min(attributes_to_train, key=lambda attribute: attributes[attribute])
+    development_chance = 0.62 if player["age"] < 25 else 0.3
+    development_chance = min(0.9, development_chance + club["facilities"]["training"] * 0.04)
+    if random.random() < development_chance and attributes[target_attribute] < 95:
+        attributes[target_attribute] += 1
+        player["rating"] = max(15, min(95, calculate_player_rating(player)))
         player["value"] = player["rating"] ** 2 * 850
-        print(f"{player['name']} {area} antrenmanında gelişti: GEN {player['rating']} / POT {player['potential']}.")
+        player["wage"] = max(player["wage"], player["rating"] * 170)
+        print(f"{player['name']} {area} çalışmasında {PLAYER_ATTRIBUTES[target_attribute]} {attributes[target_attribute]} oldu. GEN {player['rating']} / POT {player['potential']}.")
     else:
-        print(f"{player['name']} {area} çalıştı. Kondisyonu azaldı; gelişim için düzenli antrenman gerekli.")
+        player["morale"] = min(100, player["morale"] + (4 if area == "Taktik" else 2))
+        print(f"{player['name']} {area} çalıştı. Moral {player['morale']}.")
+    if area == "Fizik":
+        player["fitness"] = min(100, player["fitness"] + 12)
+    else:
+        player["fitness"] = max(45, player["fitness"] - 4)
 
 
 def academy(state):
@@ -509,15 +1288,21 @@ def academy(state):
         return
     club["budget"] -= cost
     position = random.choice(["KL", "STP", "SLB", "SĞB", "DOS", "OS", "OOS", "KY", "SNT", "SF"])
-    prospect = new_player(position, max(24, club["strength"] - 4), youth=True)
+    academy_level = club["facilities"]["academy"]
+    prospect = new_player(position, max(24, club["strength"] - 4 + (academy_level - 1) * 2), youth=True)
+    prospect["potential"] = min(95, prospect["potential"] + (academy_level - 1) * 2)
     prospect["value"] = prospect["rating"] ** 2 * 650
     club["squad"].append(prospect)
     print(f"Altyapıdan {prospect['age']} yaşındaki {prospect['name']} ({position}) A takıma yükseldi. GEN {prospect['rating']}, POT {prospect['potential']}.")
 
 
 def refresh_market(state):
+    free_agents = [player for player in state["market"] if player.get("free_agent")]
     if not state["market"] or random.random() < 0.35:
-        state["market"] = [new_player(random.choice(POSITIONS), random.randint(28, 72)) for _ in range(8)]
+        scouting_level = user_club(state).get("facilities", {}).get("scouting", 1)
+        minimum_rating = max(24, 28 + (scouting_level - 1) * 2)
+        maximum_rating = min(82, 72 + (scouting_level - 1) * 2)
+        state["market"] = free_agents + [new_player(random.choice(POSITIONS), random.randint(minimum_rating, maximum_rating)) for _ in range(8)]
     print("\nTransfer pazarı")
     for index, player in enumerate(state["market"], 1):
         print(f"{index}. {player['position']} {player['name']} | {player['age']} yaş | GEN {player['rating']} | {player['value']:,} TL | Maaş {player['wage']:,}/hafta")
@@ -537,6 +1322,10 @@ def refresh_market(state):
         return
     club["budget"] -= player["value"]
     player["morale"] = 75
+    if player.pop("free_agent", False):
+        player["contract_years"] = 2
+    else:
+        player.setdefault("contract_years", 2)
     club["squad"].append(player)
     state["market"].pop(int(choice) - 1)
     print(f"{player['name']} {player['value']:,} TL bonservisle transfer edildi.")
@@ -551,7 +1340,7 @@ def sell_player(state):
     choice = input("Satılacak oyuncu numarası (Enter ile vazgeç): ").strip()
     if not choice:
         return
-    players = sorted(club["squad"], key=lambda item: (-item["rating"], item["position"]))
+    players = sorted(club["squad"], key=lambda item: squad_sort_key(club, item))
     if not choice.isdigit() or not 1 <= int(choice) <= len(players):
         print("Geçersiz oyuncu numarası.")
         return
@@ -563,11 +1352,20 @@ def sell_player(state):
 
 def status(world, state):
     club = user_club(state)
+    ensure_management_data(club)
     league = current_league(world, club["league_id"])
     row = state["tables"][club["league_id"]][club["id"]]
     wages = sum(player["wage"] for player in club["squad"])
     print(f"\n{club['name']} | {league['name']} | Sezon {state['season']}, Hafta {state['week']}/14")
-    print(f"Bütçe: {club['budget']:,} TL | Haftalık maaş: {wages:,} TL | Kadro: {len(club['squad'])} | Takım gücü: {team_rating(club):.1f}")
+    injured = sum(player["injury_weeks"] > 0 for player in club["squad"])
+    suspended = sum(player["suspension_weeks"] > 0 for player in club["squad"])
+    expiring = sum(player["contract_years"] <= 1 for player in club["squad"])
+    facilities = club["facilities"]
+    print(f"Bütçe: {club['budget']:,} TL | Haftalık maaş: {wages:,} TL | Kadro: {len(club['squad'])} | Sakat: {injured} | Cezalı: {suspended} | Sözleşmesi bitecek: {expiring} | Güç: {team_rating(club):.1f}")
+    print(f"Yönetim güveni: {club['board_confidence']}/100 | Hedef: {club.get('board_target_place', 'sezon başında belirlenecek')}. sıra | Stadyum {club['stadium_capacity']:,} | Bilet {club['ticket_price']:,} TL")
+    print(f"Sezon geliri: {club['season_revenue']:,} TL | Maaş gideri: {club['season_wages']:,} TL | Sponsor/hafta: {club['weekly_sponsorship']:,} TL")
+    print(f"Tesis seviyeleri: antrenman {facilities['training']} | altyapı {facilities['academy']} | sağlık {facilities['medical']} | scouting {facilities['scouting']}")
+    print(f"Taktik: {club['formation']} | {club['mentality']} | {club['pressing']} pres | {club['tempo']} tempo | {club['passing_style']} | {club['width']} oyun | {club['defensive_line']} savunma | {club['marking']} markaj | {club['transition']}")
     print(f"Lig puanı: {row['points']} | Galibiyet {row['won']} - Beraberlik {row['drawn']} - Mağlubiyet {row['lost']}")
 
 
@@ -601,11 +1399,13 @@ def main():
         state = create_career(world, choose_club(world))
     while True:
         status(world, state)
-        print("\n1) Kadro  2) Lig tablosu  3) Antrenman  4) Altyapı  5) Transfer pazarı")
-        print("6) Oyuncu sat  7) Haftayı ilerlet  8) Ligler  9) Şampiyonlar Ligi  10) Ülke puanları  11) Kaydet ve çık")
+        print("\n1) Kadro/ilk 11  2) Lig tablosu  3) Antrenman  4) Altyapı  5) Transfer pazarı")
+        print("6) Oyuncu sat  7) Haftayı ilerlet  8) Ligler  9) Şampiyonlar Ligi  10) Ülke puanları  11) Taktikler  12) Maç geçmişi")
+        print("13) Sözleşme yenile  14) Bilet fiyatı  15) Rakip scout et  16) Tesisler  17) Tesis yükselt")
+        print("18) Takım rolleri  19) Oyuncu istatistikleri  20) Kaydet ve çık")
         choice = input("> ").strip()
         if choice == "1":
-            show_squad(state)
+            manage_squad(state)
         elif choice == "2":
             show_table(world, state)
         elif choice == "3":
@@ -635,6 +1435,24 @@ def main():
         elif choice == "10":
             show_coefficients(world, state)
         elif choice == "11":
+            manage_tactics(state)
+        elif choice == "12":
+            show_match_history(state)
+        elif choice == "13":
+            renew_contract(state)
+        elif choice == "14":
+            set_ticket_price(state)
+        elif choice == "15":
+            scout_next_opponent(state)
+        elif choice == "16":
+            show_facilities(state)
+        elif choice == "17":
+            upgrade_facility(state)
+        elif choice == "18":
+            manage_team_roles(state)
+        elif choice == "19":
+            show_player_leaders(world, state)
+        elif choice == "20":
             save_game(state)
             print(f"Kariyer kaydedildi: {SAVE_FILE.name}")
             break
